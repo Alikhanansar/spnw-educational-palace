@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "../styles/animations.css";
+
+@theme inline {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-playfair), Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-mono: Arial, Helvetica, sans-serif;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .page-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .page-container {
+    padding-inline: 2rem;
+  }
+}
+
+@layer base {
+  :root {
+    --color-deep-navy: #061D35;
+    --color-dark-blue: #082746;
+    --color-midnight: #061D35;
+    --color-navy: #082746;
+    --color-navy-light: #0d3864;
+    --color-gold: #F5B83D;
+    --color-gold-warm: #FFC957;
+    --color-gold-soft: #FFD478;
+    --color-gold-dark: #D49B28;
+    --color-light-bg: #F5F8FC;
+    --color-surface: #FFFFFF;
+    --color-text-main: #061D35;
+    --color-text-muted: #647B98;
+    --color-border: #E2E8F0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    direction: rtl;
+    overflow-x: clip;
+    font-family: Arial, Helvetica, sans-serif;
+    /* Positions the scroll bar on the left side */
+  }
+
+  body {
+    direction: ltr;
+    /* Keeps all layout, text, and components in standard Left-To-Right */
+    background-color: #F5F8FC;
+    color: #061D35;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #F5B83D;
+    color: #061D35;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-playfair), Arial, Helvetica, sans-serif;
+}
+
+h1.font-serif,
+h2.font-serif {
+  font-family: var(--font-playfair), Arial, Helvetica, sans-serif;
+}
+
+.font-body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Reference gold utilities */
+.bg-spnw-gold {
+  background-color: #F5B83D;
+}
+
+.bg-spnw-gold-warm {
+  background-color: #FFC957;
+}
+
+.text-spnw-gold {
+  color: #F5B83D;
+}
+
+.bg-spnw-navy {
+  background-color: #061D35;
+}
+
+.bg-spnw-dark-blue {
+  background-color: #082746;
+}
+
+.bg-spnw-soft {
+  background-color: #F5F8FC;
+}
+
+.text-spnw-muted {
+  color: #647B98;
+}
+
+/* Subtle luxury gold gradient utilities */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F5B83D 0%, #FFC957 50%, #F5B83D 100%);
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F5B83D 0%, #FFC957 50%, #F5B83D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-navy-gradient {
+  background: linear-gradient(145deg, #061D35 0%, #0b4b8b 60%, #1f4a74 100%);
+}
+
+.border-gold-subtle {
+  border-color: rgba(245, 184, 61, 0.35);
+}
+
+.shadow-navy-card {
+  box-shadow: 0 10px 30px -10px rgba(6, 29, 53, 0.08), 0 4px 6px -2px rgba(6, 29, 53, 0.03);
+}
+
+.shadow-navy-elevated {
+  box-shadow: 0 20px 45px -15px rgba(6, 29, 53, 0.18), 0 8px 12px -4px rgba(6, 29, 53, 0.06);
+}
+
+.shadow-gold-glow {
+  box-shadow: 0 0 25px rgba(245, 184, 61, 0.35);
+}
+
+/* Academy geometric pattern overlay */
+.academy-grid-pattern {
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(245, 184, 61, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 184, 61, 0.06) 1px, transparent 1px);
+}
+
+.academy-navy-grid {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
