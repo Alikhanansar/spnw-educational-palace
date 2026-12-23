@@ -10,6 +10,13 @@ interface VideoModalProps {
   onClose: () => void;
 }
 
+function encodeAssetPath(assetPath: string): string {
+  return assetPath
+    .split('/')
+    .map((segment) => encodeURIComponent(segment))
+    .join('/');
+}
+
 const videos = [
   {
     filename: 'GRADUATION  1,2026PM.mp4',
@@ -110,7 +117,7 @@ export default function VideoModal({ isOpen, onClose }: VideoModalProps) {
                     preload="none"
                     playsInline
                     aria-label={video.title}
-                    poster={encodeURI(video.poster)}
+                    poster={encodeAssetPath(video.poster)}
                     onPlay={(event) => {
                       if (activeVideo.current && activeVideo.current !== event.currentTarget) {
                         activeVideo.current.pause();
@@ -121,7 +128,7 @@ export default function VideoModal({ isOpen, onClose }: VideoModalProps) {
                       );
                     }}
                   >
-                    <source src={encodeURI(video.src)} type="video/mp4" />
+                    <source src={encodeAssetPath(video.src)} type="video/mp4" />
                     Your browser does not support video playback.
                   </video>
 
