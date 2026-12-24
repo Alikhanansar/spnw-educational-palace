@@ -152,13 +152,20 @@ export default function VideoModal({ isOpen, onClose }: VideoModalProps) {
                     src={encodeAssetPath(video.src)}
                     width={576}
                     height={1024}
-                    className="block aspect-[9/16] w-full object-contain"
-                    controls
+                    className={`block aspect-[9/16] w-full object-contain ${
+                      !hasStarted && !hasFailed ? 'cursor-pointer' : ''
+                    }`}
+                    controls={hasStarted}
                     controlsList="nodownload"
                     preload="metadata"
                     playsInline
                     aria-label={video.title}
                     poster={encodeAssetPath(video.poster)}
+                    onClick={() => {
+                      if (!hasStarted && !hasFailed) {
+                        void handlePlayRequest(video.filename);
+                      }
+                    }}
                     onPlay={(event) => {
                       if (activeVideo.current && activeVideo.current !== event.currentTarget) {
                         activeVideo.current.pause();
