@@ -250,6 +250,7 @@ export default function Hero() {
                   width={slide.width}
                   height={slide.height}
                   preload={idx === 0}
+                  fetchPriority={idx === 0 ? 'high' : undefined}
                   loading={idx === 0 ? undefined : 'lazy'}
                   sizes="100vw"
                   className={`w-full h-full object-cover ${slide.objectPosition}`}
@@ -288,7 +289,7 @@ export default function Hero() {
             {/* Left Content Column (7 cols): Heading, Paragraph, Buttons, Trust Indicators */}
             <div className="lg:col-span-7 flex flex-col items-start space-y-5 sm:space-y-6 max-w-2xl">
               {/* Refined Institute Identity Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide bg-[#061D35]/85 text-slate-100 border border-[#F5B83D]/40 backdrop-blur-md shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide bg-[#061D35]/85 text-slate-100 border border-[#F5B83D]/40 lg:backdrop-blur-md shadow-sm">
                 <GraduationCap className="w-4 h-4 text-[#F5B83D] shrink-0" />
                 <span>English Language Institute &bull; Computer Institute</span>
               </div>
@@ -296,21 +297,22 @@ export default function Hero() {
               {/* Subtle Non-Distracting Location Line */}
               <Link
                 href="/contact#map-section"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#FFC957] transition-colors [text-shadow:0_2px_10px_rgba(6,29,53,0.98),0_1px_3px_rgba(6,29,53,0.98)]"
+                prefetch={false}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-[#FFC957] transition-colors lg:[text-shadow:0_2px_10px_rgba(6,29,53,0.98),0_1px_3px_rgba(6,29,53,0.98)]"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#F5B83D] shrink-0 drop-shadow-[0_1px_3px_rgba(6,29,53,0.95)]" aria-hidden="true" />
+                <MapPin className="w-3.5 h-3.5 text-[#F5B83D] shrink-0 lg:drop-shadow-[0_1px_3px_rgba(6,29,53,0.95)]" aria-hidden="true" />
                 <span>Phase 1, Super Market, Hayatabad, Peshawar</span>
               </Link>
 
               {/* Main Official Heading */}
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.35rem] font-bold tracking-[-0.015em] text-white leading-[1.14] [text-shadow:0_3px_18px_rgba(6,29,53,0.98),0_1px_5px_rgba(6,29,53,0.98)]">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.35rem] font-bold tracking-[-0.015em] text-white leading-[1.14] lg:[text-shadow:0_3px_18px_rgba(6,29,53,0.98),0_1px_5px_rgba(6,29,53,0.98)]">
                 Build Your Future <br className="hidden sm:inline" />
                 with <span className="text-[#F5B83D]">SPNW</span>{' '}
                 <span className="text-[#F5B83D] block sm:inline">Educational Palace</span>
               </h1>
 
               {/* Concise Supporting Official Paragraph */}
-              <p className="text-[15px] sm:text-base lg:text-[17px] text-white leading-[1.65] max-w-xl font-medium [text-shadow:0_2px_14px_rgba(6,29,53,0.98),0_1px_4px_rgba(6,29,53,0.98)]">
+              <p className="text-[15px] sm:text-base lg:text-[17px] text-white leading-[1.65] max-w-xl font-medium lg:[text-shadow:0_2px_14px_rgba(6,29,53,0.98),0_1px_4px_rgba(6,29,53,0.98)]">
                 Empowering learners in Hayatabad, Peshawar since May 2003 with structured English language mastery, practical computer &amp; IT training, and dedicated mentorship.
               </p>
 
@@ -318,6 +320,7 @@ export default function Hero() {
               <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1 w-full sm:w-auto">
                 <Link
                   href="/courses"
+                  prefetch={false}
                   className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full font-bold text-sm sm:text-base bg-[#F5B83D] hover:bg-[#FFC957] text-[#061D35] active:scale-95 shadow-lg shadow-[#F5B83D]/25 hover:-translate-y-0.5 transition-all duration-200 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 group"
                 >
                   <span>Explore Courses</span>
@@ -327,7 +330,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => setIsVideoModalOpen(true)}
-                  className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full font-semibold text-sm sm:text-base text-white border border-white/40 hover:border-[#F5B83D] hover:text-[#FFC957] bg-[#061D35]/40 hover:bg-white/10 lg:bg-[#061D35] lg:hover:bg-[#082746] lg:border-[#F5B83D] lg:hover:border-[#FFC957] lg:text-white lg:hover:text-white lg:backdrop-blur-none active:scale-95 transition-all duration-200 motion-reduce:transition-none motion-reduce:active:scale-100 cursor-pointer backdrop-blur-md group"
+                  className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full font-semibold text-sm sm:text-base text-white border border-white/40 hover:border-[#F5B83D] hover:text-[#FFC957] bg-[#061D35]/40 hover:bg-white/10 lg:bg-[#061D35] lg:hover:bg-[#082746] lg:border-[#F5B83D] lg:hover:border-[#FFC957] lg:text-white lg:hover:text-white active:scale-95 transition-all duration-200 motion-reduce:transition-none motion-reduce:active:scale-100 cursor-pointer group"
                 >
                   <div className="w-5 h-5 rounded-full border border-current flex items-center justify-center shrink-0">
                     <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
@@ -337,10 +340,10 @@ export default function Hero() {
               </div>
 
               {/* Trust Indicators */}
-              <div className="pt-4 flex flex-wrap items-center gap-4 sm:gap-7 border-t border-white/25 w-full text-xs sm:text-sm text-white font-semibold [text-shadow:0_2px_10px_rgba(6,29,53,0.98),0_1px_3px_rgba(6,29,53,0.98)]">
+              <div className="pt-4 flex flex-wrap items-center gap-4 sm:gap-7 border-t border-white/25 w-full text-xs sm:text-sm text-white font-semibold lg:[text-shadow:0_2px_10px_rgba(6,29,53,0.98),0_1px_3px_rgba(6,29,53,0.98)]">
                 {trustIndicators.map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#F5B83D] shrink-0 drop-shadow-[0_1px_3px_rgba(6,29,53,0.95)]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#F5B83D] shrink-0 lg:drop-shadow-[0_1px_3px_rgba(6,29,53,0.95)]" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -358,7 +361,7 @@ export default function Hero() {
 
         {/* 5. Unified Bottom Carousel Controls & Slide Indicators */}
         <div className="relative z-20 max-w-7xl mx-auto w-full pl-4 pr-[4.5rem] sm:pl-6 sm:pr-24 lg:pl-8 xl:pl-[4.75rem] min-[1420px]:pl-8 min-[1420px]:pr-8 pb-5 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-0.5 px-2 py-1 rounded-full bg-[#061D35]/55 backdrop-blur-md border border-white/15">
+          <div className="flex items-center gap-0.5 px-2 py-1 rounded-full bg-[#061D35]/55 lg:backdrop-blur-md border border-white/15">
             {slides.map((slide, idx) => {
               const isActive = idx === currentSlide;
               return (
@@ -389,7 +392,7 @@ export default function Hero() {
               aria-pressed={isUserPaused}
               aria-label={isUserPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
               title={isUserPaused ? 'Resume automatic slide rotation' : 'Pause automatic slide rotation'}
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-[#061D35]/60 hover:bg-[#F5B83D] hover:border-[#F5B83D] text-white hover:text-[#061D35] backdrop-blur-md flex items-center justify-center transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D]"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-[#061D35]/60 hover:bg-[#F5B83D] hover:border-[#F5B83D] text-white hover:text-[#061D35] lg:backdrop-blur-md flex items-center justify-center transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D]"
             >
               {isUserPaused || isMotionReduced ? (
                 <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current ml-0.5" aria-hidden="true" />
@@ -401,7 +404,7 @@ export default function Hero() {
               type="button"
               onClick={() => prevSlide(true)}
               aria-label="Previous slide"
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-[#061D35]/60 hover:bg-[#F5B83D] hover:border-[#F5B83D] text-white hover:text-[#061D35] backdrop-blur-md flex items-center justify-center transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D]"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-[#061D35]/60 hover:bg-[#F5B83D] hover:border-[#F5B83D] text-white hover:text-[#061D35] lg:backdrop-blur-md flex items-center justify-center transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D]"
             >
               <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </button>
@@ -409,7 +412,7 @@ export default function Hero() {
               type="button"
               onClick={() => nextSlide(true)}
               aria-label="Next slide"
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-[#061D35]/60 hover:bg-[#F5B83D] hover:border-[#F5B83D] text-white hover:text-[#061D35] backdrop-blur-md flex items-center justify-center transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D]"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-[#061D35]/60 hover:bg-[#F5B83D] hover:border-[#F5B83D] text-white hover:text-[#061D35] lg:backdrop-blur-md flex items-center justify-center transition-all duration-200 motion-reduce:transition-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D]"
             >
               <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </button>

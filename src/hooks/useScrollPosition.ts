@@ -2,23 +2,32 @@
 
 import { useState, useEffect } from 'react';
 
-export function useScrollPosition(): { scrollY: number; isScrolled: boolean } {
+export function useScrollPosition(
+  threshold: number | (() => number) = 400
+): { scrollY: number; isScrolled: boolean } {
   const [scrollY, setScrollY] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
+    const getThreshold = () =>
+      typeof threshold === 'function' ? threshold() : threshold;
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      setScrollY(currentScrollY);
-      setIsScrolled(currentScrollY > 20);
+      const nextScrolled = currentScrollY > getThreshold();
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      setScrollY((prev) => (nextScrolled !== (prev > getThreshold()) ? currentScrollY : prev));
     };
 
-    // Run once on mount
     handleScroll();
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [threshold]);
 
   return { scrollY, isScrolled };
 }

@@ -11,10 +11,14 @@ import {
   Menu,
   X,
 } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { headerNavItems } from '@/data/navigation';
-import EnrollmentModal from '@/components/EnrollmentModal';
 import MobileMenu from './MobileMenu';
 import { setMobileMenuOpenState } from '@/hooks/useMobileMenuOpen';
+
+const EnrollmentModal = dynamic(() => import('@/components/EnrollmentModal'), {
+  ssr: false,
+});
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,9 +40,11 @@ export default function Navbar() {
   // Monitor scroll for refined sticky header styling
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      const next = window.scrollY > 15;
+      setIsScrolled((prev) => (prev === next ? prev : next));
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -111,12 +117,12 @@ export default function Navbar() {
               {/* SPNW Brand Logo Image */}
               <div className="relative flex items-center justify-center w-10 h-10 min-[360px]:w-12 min-[360px]:h-12 sm:w-14 sm:h-14 lg:w-[58px] lg:h-[58px] rounded-xl bg-white/10 p-0.5 border border-[#F5B83D]/60 shadow-md group-hover:border-[#F5B83D] transition-all duration-300 overflow-hidden shrink-0">
                 <Image
-                  src="/images/hero/navbar%20logo.jpeg"
+                  src="/images/home/navbar-logo.webp"
                   alt="SPNW Educational Palace Logo"
                   width={58}
                   height={58}
-                  className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
-                  priority
+                  unoptimized
+                  className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300 motion-reduce:transition-none"
                 />
               </div>
 
@@ -221,11 +227,13 @@ export default function Navbar() {
         />
       </header>
 
-      {/* Global Enrollment Modal */}
-      <EnrollmentModal
-        isOpen={isEnrollModalOpen}
-        onClose={() => setIsEnrollModalOpen(false)}
-      />
+      {/* Global Enrollment Modal (lazy loaded when opened) */}
+      {isEnrollModalOpen && (
+        <EnrollmentModal
+          isOpen={isEnrollModalOpen}
+          onClose={() => setIsEnrollModalOpen(false)}
+        />
+      )}
     </>
   );
 }

@@ -3,12 +3,14 @@
 import React, { Suspense, createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import {
+  getStoredAuthToken,
+  setStoredAuthToken,
+} from '@/services/api';
+import {
   AdminUser,
   authService,
-  getStoredAuthToken,
   LoginCredentials,
-  setStoredAuthToken,
-} from '@/services';
+} from '@/services/authService';
 
 interface AuthContextValue {
   admin: AdminUser | null;

@@ -121,8 +121,8 @@ export default function Footer() {
       <h2 id="footer-heading" className="sr-only">Footer</h2>
 
       {/* Subtle background glow */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#F5B83D]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-96 h-96 bg-[#082746]/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="hidden lg:block absolute top-0 right-1/4 w-96 h-96 bg-[#F5B83D]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="hidden lg:block absolute bottom-0 left-10 w-96 h-96 bg-[#082746]/40 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 relative z-10">
@@ -132,10 +132,11 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-3.5 group inline-flex w-fit">
               <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white/10 p-0.5 border border-[#F5B83D]/60 shadow-md overflow-hidden shrink-0">
                 <Image
-                  src="/images/hero/navbar%20logo.jpeg"
+                  src="/images/home/navbar-logo.webp"
                   alt="SPNW Educational Palace Logo"
                   width={48}
                   height={48}
+                  unoptimized
                   className="w-full h-full object-contain rounded-lg"
                 />
               </div>

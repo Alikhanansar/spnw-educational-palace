@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     template: '%s | SPNW Educational Palace',
   },
   icons: {
-    icon: '/images/hero/navbar%20logo.jpeg',
-    apple: '/images/hero/navbar%20logo.jpeg',
+    icon: '/images/home/favicon-64.png',
+    apple: '/images/home/apple-touch-icon.jpg',
   },
 
   description:
