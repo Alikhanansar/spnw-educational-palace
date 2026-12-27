@@ -439,7 +439,7 @@ const rawMaleFacultyList: TeacherRecord[] = [
     id: 'm-26',
     number: '16',
     displayOrder: 16,
-    name: 'Shafiq Shinwar',
+    name: 'Shafiq Shinwari',
     role: 'Junior English Language Instructor',
     designation: 'EFL Instructor',
     gender: 'male',
@@ -447,7 +447,7 @@ const rawMaleFacultyList: TeacherRecord[] = [
     categoryLabel: 'English Language',
     bio: 'EFL Instructor at SPNW Educational Palace.',
     fullBiography:
-      'Shafiq Shinwar serves as an EFL Instructor at SPNW Educational Palace.',
+      'Shafiq Shinwari serves as an EFL Instructor at SPNW Educational Palace.',
     specialties: 'EFL Instruction',
     image: '/images/teachers/Shafiq Shinwari.jpeg',
     fallbackImage: '/images/classrooms/class.jpeg',
