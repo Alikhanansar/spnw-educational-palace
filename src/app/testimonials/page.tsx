@@ -20,7 +20,7 @@ export default function TestimonialsPage() {
   return (
     <div className="flex flex-col flex-1 w-full bg-[#F5F8FC] text-[#061D35]">
       {/* 1. Testimonials Hero */}
-      <section className="bg-[#061D35] text-white flex flex-col justify-end sm:min-h-[540px] lg:min-h-[640px] xl:min-h-[700px] border-b-2 border-[#F5B83D]/50 relative overflow-hidden">
+      <section className="bg-[#061D35] text-white flex flex-col justify-end sm:min-h-[460px] lg:min-h-[520px] xl:min-h-[560px] border-b-2 border-[#F5B83D]/50 relative overflow-hidden">
         {/* Authentic SPNW Landscape Background Photograph — Full Frame on Mobile, Full-Bleed Top-Aligned on Desktop */}
         <div className="relative w-full aspect-[16/9] sm:aspect-auto sm:absolute sm:inset-0 z-0">
           <Image
@@ -41,7 +41,7 @@ export default function TestimonialsPage() {
         {/* Subtle Gold & Navy Branding Accents */}
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#F5B83D]/60 to-transparent z-10 pointer-events-none" />
 
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-4 pb-12 sm:mt-0 sm:pt-36 sm:pb-12 lg:pt-52 lg:pb-14 relative z-10 flex flex-col items-center text-center">
+        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-4 pb-10 sm:mt-0 sm:pt-28 sm:pb-12 lg:pt-36 lg:pb-12 relative z-10 flex flex-col items-center text-center">
           <nav
             aria-label="Breadcrumb"
             className="mb-4 sm:mb-5 flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-200"
@@ -84,7 +84,7 @@ export default function TestimonialsPage() {
       </section>
 
       {/* 2. Grid of Testimonials */}
-      <section className="py-14 sm:py-20 lg:py-24 flex-1">
+      <section className="py-12 sm:py-16 lg:py-20 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <TestimonialsGrid />
         </div>

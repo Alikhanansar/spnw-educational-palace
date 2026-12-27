@@ -362,7 +362,7 @@ export default function WriteReviewModal({
                         setForm({ ...form, rating: value });
                         if (errors.rating) setErrors({ ...errors, rating: '' });
                       }}
-                      className="p-1 rounded-lg transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D] cursor-pointer disabled:opacity-60"
+                      className="p-1 rounded-lg transition-colors duration-150 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B83D] cursor-pointer disabled:opacity-60"
                     >
                       <Star
                         className={`w-7 h-7 transition-colors ${
@@ -442,7 +442,7 @@ export default function WriteReviewModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2.5 rounded-xl text-sm font-bold bg-[#F5B83D] hover:bg-[#FFC957] text-[#061D35] shadow-md shadow-[#F5B83D]/25 transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="px-6 py-2.5 rounded-xl text-sm font-bold bg-[#F5B83D] hover:bg-[#FFC957] text-[#061D35] shadow-md shadow-[#F5B83D]/25 transition-colors duration-200 motion-reduce:transition-none inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>

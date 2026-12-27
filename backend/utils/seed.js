@@ -60,11 +60,17 @@ const runSeed = async () => {
     console.log(`Gallery collection already has ${galleryCount} documents. Skipping.`);
   }
 
-  // 4. Seed Testimonials if empty
+  // 4. Seed Testimonials if empty and seed entries exist
   const testimonialCount = await Testimonial.countDocuments();
-  if (testimonialCount === 0 && Array.isArray(rawData.testimonials)) {
+  if (
+    testimonialCount === 0 &&
+    Array.isArray(rawData.testimonials) &&
+    rawData.testimonials.length > 0
+  ) {
     await Testimonial.insertMany(rawData.testimonials);
     console.log(`Seeded ${rawData.testimonials.length} testimonials.`);
+  } else if (testimonialCount === 0) {
+    console.log('No seed testimonials provided. Skipping.');
   } else {
     console.log(`Testimonials collection already has ${testimonialCount} documents. Skipping.`);
   }

@@ -2,15 +2,43 @@ const Testimonial = require('../models/Testimonial.model');
 const ApiError = require('../utils/ApiError');
 const { uploadImage, deleteImage } = require('./cloudinary.service');
 
+const PUBLIC_CACHE_TTL_MS = 30 * 1000;
+const PUBLIC_TESTIMONIAL_PROJECTION = {
+  _id: 1,
+  name: 1,
+  role: 1,
+  quote: 1,
+  image: 1,
+  course: 1,
+  rating: 1,
+  session: 1,
+  isFeatured: 1,
+  isActive: 1,
+  status: 1,
+  createdAt: 1,
+};
+
+const publicListCache = new Map();
+
+const invalidatePublicTestimonialsCache = () => {
+  publicListCache.clear();
+};
+
 const buildPublicApprovedFilter = () => ({
   isActive: true,
-  $or: [{ status: 'approved' }, { status: { $exists: false } }],
+  status: 'approved',
 });
 
 const listTestimonials = async (query = {}, isAdmin = false) => {
   let filter = {};
+  const isFeaturedOnly = query.featured === 'true';
 
   if (!isAdmin) {
+    const cacheKey = isFeaturedOnly ? 'featured' : 'all';
+    const cached = publicListCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.data;
+    }
     filter = buildPublicApprovedFilter();
   } else if (
     query.status &&
@@ -27,24 +55,39 @@ const listTestimonials = async (query = {}, isAdmin = false) => {
     filter.isActive = query.isActive === 'true';
   }
 
-  if (query.featured === 'true') {
+  if (isFeaturedOnly) {
     filter.isFeatured = true;
   }
 
-  return Testimonial.find(filter)
-    .sort({ displayOrder: 1, createdAt: -1 })
-    .lean();
+  const dbQuery = Testimonial.find(
+    filter,
+    isAdmin ? undefined : PUBLIC_TESTIMONIAL_PROJECTION
+  ).sort({ displayOrder: 1, createdAt: -1 });
+
+  const results = await dbQuery.lean();
+
+  if (!isAdmin) {
+    const cacheKey = isFeaturedOnly ? 'featured' : 'all';
+    publicListCache.set(cacheKey, {
+      data: results,
+      expiresAt: Date.now() + PUBLIC_CACHE_TTL_MS,
+    });
+  }
+
+  return results;
 };
 
 const getTestimonialById = async (id, isAdmin = false) => {
-  const testimonial = await Testimonial.findById(id).lean();
+  const testimonial = await Testimonial.findById(
+    id,
+    isAdmin ? undefined : PUBLIC_TESTIMONIAL_PROJECTION
+  ).lean();
   if (!testimonial) {
     throw new ApiError(404, 'Testimonial not found.');
   }
 
   const isPubliclyApproved =
-    testimonial.isActive === true &&
-    (testimonial.status === 'approved' || testimonial.status === undefined);
+    testimonial.isActive === true && testimonial.status === 'approved';
 
   if (!isAdmin && !isPubliclyApproved) {
     throw new ApiError(404, 'Testimonial not found.');
@@ -102,6 +145,7 @@ const createTestimonial = async (payload, file, adminId = null) => {
   }
 
   const testimonial = await Testimonial.create(data);
+  invalidatePublicTestimonialsCache();
   return testimonial.toObject();
 };
 
@@ -145,6 +189,7 @@ const updateTestimonial = async (id, payload, file, adminId = null) => {
 
   Object.assign(testimonial, updates);
   await testimonial.save();
+  invalidatePublicTestimonialsCache();
   return testimonial.toObject();
 };
 
@@ -160,6 +205,7 @@ const updateTestimonialStatus = async (id, status, adminId = null) => {
   testimonial.reviewedBy = adminId || null;
 
   await testimonial.save();
+  invalidatePublicTestimonialsCache();
   return testimonial.toObject();
 };
 
@@ -177,6 +223,7 @@ const deleteTestimonial = async (id) => {
   }
 
   await testimonial.deleteOne();
+  invalidatePublicTestimonialsCache();
   return { id };
 };
 
