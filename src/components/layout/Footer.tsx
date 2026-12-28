@@ -14,8 +14,37 @@ import {
   Navigation,
   MessageCircle,
 } from 'lucide-react';
+import { FaFacebookF, FaInstagram, FaYoutube, FaTiktok } from 'react-icons/fa6';
 import { academyData } from '@/data/academy';
 import { footerQuickLinks, footerLegalLinks } from '@/data/navigation';
+import { SOCIAL_LINKS } from '@/lib/constants';
+
+const socialMediaLinks = [
+  {
+    name: 'Facebook',
+    href: SOCIAL_LINKS.facebook,
+    ariaLabel: 'SPNW Educational Palace on Facebook',
+    icon: FaFacebookF,
+  },
+  {
+    name: 'Instagram',
+    href: SOCIAL_LINKS.instagram,
+    ariaLabel: 'SPNW Educational Palace on Instagram',
+    icon: FaInstagram,
+  },
+  {
+    name: 'YouTube',
+    href: SOCIAL_LINKS.youtube,
+    ariaLabel: 'SPNW Educational Palace on YouTube',
+    icon: FaYoutube,
+  },
+  {
+    name: 'TikTok',
+    href: SOCIAL_LINKS.tiktok,
+    ariaLabel: 'SPNW Educational Palace on TikTok',
+    icon: FaTiktok,
+  },
+];
 
 function ContactInformationBlock() {
   return (
@@ -154,11 +183,28 @@ export default function Footer() {
               SPNW Educational Palace is an educational institution established in May 2003 in Hayatabad, Peshawar. We provide English language education, computer and information technology training, and practical skills development through dedicated teaching and a supportive learning environment.
             </p>
 
-            <div className="pt-2 flex flex-col gap-2">
+            <div className="pt-2 flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 text-xs text-[#FFC957] bg-[#082746]/80 border border-[#F5B83D]/30 px-3 py-1.5 rounded-lg w-fit">
                 <ShieldCheck className="w-4 h-4 text-[#F5B83D]" />
                 <span>Learn • Grow • Succeed</span>
               </div>
+
+              <ul className="flex flex-wrap items-center gap-2.5" aria-label="Social media">
+                {socialMediaLinks.map(({ name, href, ariaLabel, icon: Icon }) => (
+                  <li key={name}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={ariaLabel}
+                      title={name}
+                      className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#082746]/80 border border-[#F5B83D]/30 text-[#F5B83D] hover:bg-[#F5B83D] hover:text-[#061D35] hover:border-[#F5B83D] hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFC957] focus-visible:ring-offset-2 focus-visible:ring-offset-[#041426]"
+                    >
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 

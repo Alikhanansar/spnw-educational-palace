@@ -48,8 +48,8 @@ export const BRAND = {
 };
 
 export const SOCIAL_LINKS = {
-  facebook: 'https://facebook.com/spnwedupalace',
-  instagram: 'https://instagram.com/spnwedupalace',
-  youtube: 'https://youtube.com/@spnwedupalace',
-  linkedin: 'https://linkedin.com/company/spnw-educational-palace',
+  facebook: 'https://www.facebook.com/share/1LLWPzwaAx/',
+  instagram: 'https://www.instagram.com/spnw01',
+  youtube: 'https://youtube.com/@spnw11',
+  tiktok: 'https://www.tiktok.com/@spnweducationalpalace',
 };
