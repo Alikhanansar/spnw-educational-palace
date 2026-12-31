@@ -1,4 +1,5 @@
 const { z } = require('zod');
+const { safeImageUrlSchema } = require('./url.helper');
 
 const parseJsonField = (val) => {
   if (typeof val === 'string') {
@@ -70,8 +71,8 @@ const teacherBodyBase = z.object({
   excerpt: z.string().trim().max(1000).optional(),
   fullBiography: z.string().trim().max(5000).optional(),
   specialties: z.string().trim().max(200).optional().default('General Instruction'),
-  image: z.string().trim().optional(),
-  fallbackImage: z.string().trim().optional().default('/images/classrooms/class.jpeg'),
+  image: safeImageUrlSchema.optional(),
+  fallbackImage: safeImageUrlSchema.optional().default('/images/classrooms/class.jpeg'),
   cropCoordinates: cropCoordinatesSchema,
   iconType: z.enum(iconTypes).optional().default('book'),
   displayOrder: z.coerce.number().int().min(0).optional().default(0),

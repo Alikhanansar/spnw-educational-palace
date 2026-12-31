@@ -31,9 +31,11 @@ const parseExpiresInMs = (expiresIn) => {
 const signAccessToken = (payload) =>
   jwt.sign(payload, getSecret(), {
     expiresIn: env.jwtExpiresIn,
+    algorithm: 'HS256',
   });
 
-const verifyAccessToken = (token) => jwt.verify(token, getSecret());
+const verifyAccessToken = (token) =>
+  jwt.verify(token, getSecret(), { algorithms: ['HS256'] });
 
 const getCookieOptions = () => ({
   httpOnly: true,

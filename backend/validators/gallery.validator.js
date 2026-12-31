@@ -1,4 +1,5 @@
 const { z } = require('zod');
+const { safeImageUrlSchema } = require('./url.helper');
 
 const ALLOWED_CATEGORIES = ['classrooms', 'events', 'students', 'teachers', 'campus'];
 
@@ -45,7 +46,7 @@ const galleryBodyBase = z.object({
       .max(ALLOWED_CATEGORIES.length, `At most ${ALLOWED_CATEGORIES.length} categories are allowed`)
       .optional()
   ),
-  image: z.string().trim().optional(),
+  image: safeImageUrlSchema.optional(),
   description: z.string().trim().min(5, 'Description must be at least 5 characters').max(1000),
   location: z.string().trim().max(160).optional().default('SPNW Educational Palace'),
   displayOrder: z.coerce.number().int().min(0).optional().default(0),

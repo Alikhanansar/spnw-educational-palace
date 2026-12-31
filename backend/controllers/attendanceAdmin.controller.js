@@ -208,12 +208,15 @@ const getReports = asyncHandler(async (req, res) => {
 });
 
 const exportCsv = asyncHandler(async (req, res) => {
-  const csv = await attendanceAdminService.exportReportCsv(req.query);
-  const type = req.query.type || 'daily';
+  const reportType = attendanceAdminService.normalizeReportType(req.query.type);
+  const csv = await attendanceAdminService.exportReportCsv({
+    ...req.query,
+    type: reportType,
+  });
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
   res.setHeader(
     'Content-Disposition',
-    `attachment; filename="spnw-attendance-${type}.csv"`
+    `attachment; filename="spnw-attendance-${reportType}.csv"`
   );
   return res.status(200).send(csv);
 });

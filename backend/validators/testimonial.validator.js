@@ -1,4 +1,5 @@
 const { z } = require('zod');
+const { safeImageUrlSchema } = require('./url.helper');
 
 const parseBooleanField = (val) => {
   if (typeof val === 'boolean') return val;
@@ -39,7 +40,7 @@ const testimonialBodyBase = z.object({
     .default('Student'),
   quote: sanitizedString(true)
     .pipe(z.string().min(10, 'Review must be at least 10 characters').max(1200)),
-  image: z.string().trim().optional(),
+  image: safeImageUrlSchema.optional(),
   course: sanitizedString(false).pipe(z.string().max(140)).optional(),
   rating: z.coerce.number().int().min(1).max(5).optional().default(5),
   session: sanitizedString(false).pipe(z.string().max(60)).optional(),

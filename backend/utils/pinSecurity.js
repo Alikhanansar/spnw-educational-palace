@@ -31,7 +31,7 @@ const signTeacherKioskToken = (teacher) => {
       purpose: KIOSK_TOKEN_PURPOSE,
     },
     env.jwtSecret,
-    { expiresIn: '5m' }
+    { expiresIn: '5m', algorithm: 'HS256' }
   );
 };
 
@@ -39,7 +39,7 @@ const verifyTeacherKioskToken = (token) => {
   if (!env.jwtSecret) {
     throw new ApiError(500, 'Authentication secret is not configured.');
   }
-  const decoded = jwt.verify(token, env.jwtSecret);
+  const decoded = jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] });
   if (!decoded || decoded.purpose !== KIOSK_TOKEN_PURPOSE || !decoded.id) {
     throw new ApiError(401, 'Invalid teacher verification session.');
   }

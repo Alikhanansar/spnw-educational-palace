@@ -986,22 +986,46 @@ const reviewLeaveCancellation = async (
   return leave.toObject();
 };
 
+const ALLOWED_REPORT_TYPES = new Set([
+  'daily',
+  'monthly',
+  'corrections',
+  'leaves',
+  'late',
+  'absent',
+  'missed_checkout',
+]);
+
+const normalizeReportType = (rawType) => {
+  const value = rawType === undefined || rawType === null || String(rawType).trim() === ''
+    ? 'daily'
+    : String(rawType).trim();
+  if (!ALLOWED_REPORT_TYPES.has(value)) {
+    throw new ApiError(
+      400,
+      'Invalid report type. Allowed types: daily, monthly, corrections, leaves, late, absent, missed_checkout.'
+    );
+  }
+  return value;
+};
+
 const getReportsData = async ({ type = 'daily', date, month, from, to, teacherId } = {}) => {
-  if (type === 'monthly') {
+  const reportType = normalizeReportType(type);
+  if (reportType === 'monthly') {
     return { type: 'monthly', ...(await getMonthlySummary(month)) };
   }
 
-  if (type === 'corrections') {
+  if (reportType === 'corrections') {
     const items = await listCorrectionRequests({});
     return { type: 'corrections', items };
   }
 
-  if (type === 'leaves') {
+  if (reportType === 'leaves') {
     const items = await listLeaveRequests({});
     return { type: 'leaves', items };
   }
 
-  if (type === 'daily') {
+  if (reportType === 'daily') {
     return { type: 'daily', ...(await getDailyAttendanceRows({ date })) };
   }
 
@@ -1013,9 +1037,9 @@ const getReportsData = async ({ type = 'daily', date, month, from, to, teacherId
     if (to) query.attendanceDate.$lte = to;
   }
   if (teacherId) query.teacherId = teacherId;
-  if (type === 'late') query.status = 'late';
-  if (type === 'absent') query.status = 'absent';
-  if (type === 'missed_checkout') {
+  if (reportType === 'late') query.status = 'late';
+  if (reportType === 'absent') query.status = 'absent';
+  if (reportType === 'missed_checkout') {
     query.checkInAt = { $ne: null };
     query.checkOutAt = null;
   }
@@ -1026,7 +1050,7 @@ const getReportsData = async ({ type = 'daily', date, month, from, to, teacherId
     .limit(500)
     .lean();
 
-  return { type, records };
+  return { type: reportType, records };
 };
 
 const escapeCsvCell = (val) => {
@@ -1143,6 +1167,7 @@ module.exports = {
   reviewLeaveRequest,
   reviewLeaveCancellation,
   getReportsData,
+  normalizeReportType,
   exportReportCsv,
   listAuditLogs,
 };
