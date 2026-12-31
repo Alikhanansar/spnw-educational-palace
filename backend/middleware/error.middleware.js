@@ -4,9 +4,35 @@ const env = require('../config/env');
 const { sanitizeMongoMessage } = require('../config/db');
 const ApiError = require('../utils/ApiError');
 
-const cleanupUploadedTempFile = (req) => {
-  if (req && req.file && req.file.path && fs.existsSync(req.file.path)) {
-    fs.unlink(req.file.path, () => {});
+const safeUnlink = (filePath) => {
+  if (filePath && fs.existsSync(filePath)) {
+    fs.unlink(filePath, () => {});
+  }
+};
+
+const cleanupUploadedTempFiles = (req) => {
+  if (!req) return;
+
+  if (req.file && req.file.path) {
+    safeUnlink(req.file.path);
+  }
+
+  if (Array.isArray(req.files)) {
+    for (const file of req.files) {
+      if (file && file.path) {
+        safeUnlink(file.path);
+      }
+    }
+  } else if (req.files && typeof req.files === 'object') {
+    for (const group of Object.values(req.files)) {
+      if (Array.isArray(group)) {
+        for (const file of group) {
+          if (file && file.path) {
+            safeUnlink(file.path);
+          }
+        }
+      }
+    }
   }
 };
 
@@ -16,7 +42,7 @@ const notFoundHandler = (req, res, next) => {
 
 // eslint-disable-next-line no-unused-vars
 const errorHandler = (err, req, res, next) => {
-  cleanupUploadedTempFile(req);
+  cleanupUploadedTempFiles(req);
 
   let statusCode = err.statusCode || err.status || 500;
   let message = sanitizeMongoMessage(err.message || 'Internal server error');

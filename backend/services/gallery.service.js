@@ -1,7 +1,14 @@
+const fs = require('fs');
 const path = require('path');
 const GalleryItem = require('../models/GalleryItem.model');
 const ApiError = require('../utils/ApiError');
 const { uploadImage, deleteImage } = require('./cloudinary.service');
+
+const safeUnlink = (filePath) => {
+  if (filePath && fs.existsSync(filePath)) {
+    fs.unlink(filePath, () => {});
+  }
+};
 
 const formatFilenameTitle = (originalName = '') => {
   const base = path
@@ -138,6 +145,11 @@ const createGalleryItemsBulk = async (payload, files = []) => {
   } catch (error) {
     for (const { uploaded } of uploadedResults) {
       await deleteImage(uploaded?.publicId, uploaded?.url);
+    }
+    for (const file of files) {
+      if (file && file.path) {
+        safeUnlink(file.path);
+      }
     }
     throw error;
   }
