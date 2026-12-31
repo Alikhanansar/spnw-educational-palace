@@ -7,9 +7,8 @@ const createEnquirySchema = z
     email: z
       .string()
       .trim()
-      .email('Please provide a valid email address')
-      .optional()
-      .or(z.literal('')),
+      .pipe(z.union([z.email('Please provide a valid email address'), z.literal('')]))
+      .optional(),
     phone: z.string().trim().max(30).optional().or(z.literal('')),
     contact: z.string().trim().max(120).optional().or(z.literal('')),
     subject: z.string().trim().max(160).optional().default('General Academy Inquiry'),

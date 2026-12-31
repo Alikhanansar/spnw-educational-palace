@@ -36,11 +36,14 @@ const galleryBodyBase = z.object({
   title: z.string().trim().min(2, 'Title must be at least 2 characters').max(160),
   caption: z.string().trim().min(2, 'Caption is required').max(80),
   category: z.enum(ALLOWED_CATEGORIES, {
-    errorMap: () => ({ message: 'Category must be classrooms, events, students, teachers, or campus' }),
+    error: 'Category must be classrooms, events, students, teachers, or campus',
   }),
   categories: z.preprocess(
     parseCategories,
-    z.array(z.enum(ALLOWED_CATEGORIES)).optional()
+    z
+      .array(z.enum(ALLOWED_CATEGORIES))
+      .max(ALLOWED_CATEGORIES.length, `At most ${ALLOWED_CATEGORIES.length} categories are allowed`)
+      .optional()
   ),
   image: z.string().trim().optional(),
   description: z.string().trim().min(5, 'Description must be at least 5 characters').max(1000),
@@ -57,11 +60,14 @@ const bulkGallerySchema = z.object({
   title: z.string().trim().max(160).optional().default(''),
   caption: z.string().trim().max(80).optional().default(''),
   category: z.enum(ALLOWED_CATEGORIES, {
-    errorMap: () => ({ message: 'Category must be classrooms, events, students, teachers, or campus' }),
+    error: 'Category must be classrooms, events, students, teachers, or campus',
   }),
   categories: z.preprocess(
     parseCategories,
-    z.array(z.enum(ALLOWED_CATEGORIES)).optional()
+    z
+      .array(z.enum(ALLOWED_CATEGORIES))
+      .max(ALLOWED_CATEGORIES.length, `At most ${ALLOWED_CATEGORIES.length} categories are allowed`)
+      .optional()
   ),
   description: z.string().trim().max(1000).optional().default(''),
   location: z.string().trim().max(160).optional().default('SPNW Educational Palace'),

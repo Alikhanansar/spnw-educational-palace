@@ -1,7 +1,7 @@
 const { z } = require('zod');
 
 const pinSchema = z
-  .string({ required_error: '4-digit PIN is required' })
+  .string({ error: '4-digit PIN is required' })
   .trim()
   .regex(/^\d{4}$/, 'PIN must be exactly 4 digits');
 

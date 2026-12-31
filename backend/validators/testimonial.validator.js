@@ -49,46 +49,42 @@ const testimonialBodyBase = z.object({
   status: testimonialStatusEnum.optional(),
 });
 
-const submitPublicReviewSchema = z
-  .object({
-    name: sanitizedString(false).pipe(
-      z
-        .string()
-        .min(2, 'Full name must be at least 2 characters.')
-        .max(100, 'Full name cannot exceed 100 characters.')
-    ),
-    course: sanitizedString(false).pipe(
-      z
-        .string()
-        .min(2, 'Please enter the course you studied.')
-        .max(140, 'Course name cannot exceed 140 characters.')
-    ),
-    rating: z.coerce
-      .number({
-        invalid_type_error: 'Please select a star rating between 1 and 5.',
-      })
-      .int('Star rating must be a whole number between 1 and 5.')
-      .min(1, 'Star rating must be between 1 and 5.')
-      .max(5, 'Star rating must be between 1 and 5.'),
-    quote: sanitizedString(true).pipe(
-      z
-        .string()
-        .min(10, 'Written review must be at least 10 characters.')
-        .max(1200, 'Written review cannot exceed 1200 characters.')
-    ),
-    website: z
+const submitPublicReviewSchema = z.strictObject({
+  name: sanitizedString(false).pipe(
+    z
       .string()
-      .max(0, 'Unable to submit review.')
-      .optional()
-      .default(''),
-  })
-  .strict();
+      .min(2, 'Full name must be at least 2 characters.')
+      .max(100, 'Full name cannot exceed 100 characters.')
+  ),
+  course: sanitizedString(false).pipe(
+    z
+      .string()
+      .min(2, 'Please enter the course you studied.')
+      .max(140, 'Course name cannot exceed 140 characters.')
+  ),
+  rating: z.coerce
+    .number({
+      error: 'Please select a star rating between 1 and 5.',
+    })
+    .int('Star rating must be a whole number between 1 and 5.')
+    .min(1, 'Star rating must be between 1 and 5.')
+    .max(5, 'Star rating must be between 1 and 5.'),
+  quote: sanitizedString(true).pipe(
+    z
+      .string()
+      .min(10, 'Written review must be at least 10 characters.')
+      .max(1200, 'Written review cannot exceed 1200 characters.')
+  ),
+  website: z
+    .string()
+    .max(0, 'Unable to submit review.')
+    .optional()
+    .default(''),
+});
 
-const updateTestimonialStatusSchema = z
-  .object({
-    status: testimonialStatusEnum,
-  })
-  .strict();
+const updateTestimonialStatusSchema = z.strictObject({
+  status: testimonialStatusEnum,
+});
 
 const createTestimonialSchema = testimonialBodyBase;
 const updateTestimonialSchema = testimonialBodyBase.partial();
