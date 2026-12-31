@@ -9,7 +9,10 @@ const {
 const { protect, authorizeRoles } = require('../middleware/auth.middleware');
 const requireDatabase = require('../middleware/dbReady.middleware');
 const validate = require('../middleware/validate.middleware');
-const { authRateLimiter } = require('../middleware/rateLimit.middleware');
+const {
+  authRateLimiter,
+  changePasswordRateLimiter,
+} = require('../middleware/rateLimit.middleware');
 const {
   loginSchema,
   registerAdminSchema,
@@ -33,6 +36,7 @@ router.post(
 router.put(
   '/change-password',
   requireDatabase,
+  changePasswordRateLimiter,
   protect,
   validate(changePasswordSchema),
   changePassword
