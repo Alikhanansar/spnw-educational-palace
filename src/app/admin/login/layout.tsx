@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Admin Login | SPNW Educational Palace',
+  title: 'Admin Login',
   robots: { index: false, follow: false },
 };
 

@@ -4,7 +4,7 @@ import EnglishCoursesPageMain from '@/components/courses/EnglishCoursesPageMain'
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'English Language & Exam Preparation Courses | SPNW Educational Palace',
+  title: 'English Language & Exam Preparation Courses',
   description:
     'Explore English Language programmes from beginner foundation to C2 proficiency, plus IELTS, PTE, Duolingo, and TOEFL exam preparation at SPNW Educational Palace in Hayatabad, Peshawar.',
   alternates: {

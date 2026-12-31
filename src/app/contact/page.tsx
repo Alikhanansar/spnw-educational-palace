@@ -5,7 +5,7 @@ import { academyData } from '@/data/academy';
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | SPNW Educational Palace - Hayatabad, Peshawar',
+  title: 'Contact Us - Hayatabad, Peshawar',
   description:
     'Visit or contact SPNW Educational Palace at House #747, Street 33, D-4, Phase 1, Super Market, Hayatabad, Peshawar, Khyber Pakhtunkhwa, Pakistan. Inquire about English Language Courses, Computer Science & IT programs, and admissions.',
   keywords: [

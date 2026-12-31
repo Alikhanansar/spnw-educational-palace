@@ -4,7 +4,7 @@ import TuitionCoursesPageMain from '@/components/courses/TuitionCoursesPageMain'
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Tuition Classes & Academic Support | SPNW Educational Palace',
+  title: 'Tuition Classes & Academic Support',
   description:
     'Personalized concept-based Tuition Classes for school subjects, exam preparation, homework help, and handwriting & calligraphy training at SPNW Educational Palace in Hayatabad, Peshawar.',
   alternates: {

@@ -7,7 +7,7 @@ import OurValues from '@/components/about/OurValues';
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'About Us | SPNW Educational Palace - Hayatabad, Peshawar',
+  title: 'About Us - Hayatabad, Peshawar',
   description:
     'Established in May 2003 under the visionary leadership of Chairman Mr. Rahmat Ullah, SPNW Educational Palace empowers individuals through English language mastery, computer education, calligraphy, and tuition classes in Hayatabad, Peshawar.',
   alternates: {

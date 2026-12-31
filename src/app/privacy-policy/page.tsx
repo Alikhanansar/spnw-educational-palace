@@ -6,7 +6,7 @@ import { academyData } from '@/data/academy';
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | SPNW Educational Palace',
+  title: 'Privacy Policy',
   description: 'Privacy policy and data protection guidelines of SPNW Educational Palace, Hayatabad, Peshawar.',
   alternates: {
     canonical: `${SITE_URL}/privacy-policy`,

@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import AdminDashboardMain from '@/components/admin/AdminDashboardMain';
 
 export const metadata: Metadata = {
-  title: 'Admin Dashboard | SPNW Educational Palace',
+  title: 'Admin Dashboard',
   robots: { index: false, follow: false },
 };
 

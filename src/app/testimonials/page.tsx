@@ -8,7 +8,7 @@ import WriteReviewButton from '@/components/testimonials/WriteReviewButton';
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Student Testimonials & Reviews | SPNW Educational Palace',
+  title: 'Student Testimonials & Reviews',
   description:
     'Read genuine reviews, success stories, and alumni testimonials from English language students, computer programming scholars, and academic coaching candidates at SPNW Educational Palace in Hayatabad, Peshawar.',
   alternates: {

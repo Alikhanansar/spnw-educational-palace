@@ -4,7 +4,7 @@ import TeachersPageMain from '@/components/TeachersPageMain';
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Our Teachers & Instructors | SPNW Educational Palace',
+  title: 'Our Teachers & Instructors',
   description:
     'Meet our visionary Managing Directors and expert teaching team at SPNW Educational Palace in Hayatabad, Peshawar. Dedicated mentors for English language fluency, modern computing, IT skills, and academic excellence.',
   alternates: {

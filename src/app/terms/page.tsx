@@ -6,7 +6,7 @@ import { academyData } from '@/data/academy';
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Terms of Admission & Code of Conduct | SPNW Educational Palace',
+  title: 'Terms of Admission & Code of Conduct',
   description: 'Admission terms, academic rules, and campus code of conduct at SPNW Educational Palace, Hayatabad, Peshawar.',
   alternates: {
     canonical: `${SITE_URL}/terms`,

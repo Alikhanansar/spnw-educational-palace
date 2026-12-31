@@ -5,7 +5,7 @@ import { galleryHeroImage } from '@/data/galleryData';
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Gallery | SPNW Educational Palace - Hayatabad, Peshawar',
+  title: 'Gallery - Hayatabad, Peshawar',
   description:
     'Explore campus life, modern computer labs, interactive classroom sessions, certificate distribution ceremonies, and student milestones at SPNW Educational Palace in Hayatabad, Peshawar.',
   alternates: {

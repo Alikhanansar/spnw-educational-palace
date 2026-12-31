@@ -4,7 +4,7 @@ import ComputerCoursesPageMain from '@/components/courses/ComputerCoursesPageMai
 import { SITE_URL } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Computer, IT & Programming Courses | SPNW Educational Palace',
+  title: 'Computer, IT & Programming Courses',
   description:
     'Explore hands-on Computer & IT training including MS Office, CIT, DIT, Graphic Designing, Web Development, Python Programming, and Digital Skills at SPNW Educational Palace in Hayatabad, Peshawar.',
   alternates: {
