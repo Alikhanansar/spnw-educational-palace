@@ -83,7 +83,7 @@ const galleryItemSchema = new mongoose.Schema(
   }
 );
 
-galleryItemSchema.pre('validate', function syncCategories(next) {
+galleryItemSchema.pre('validate', function syncCategories() {
   if (!this.categories || this.categories.length === 0) {
     if (this.category) {
       this.categories = [this.category];
@@ -91,7 +91,6 @@ galleryItemSchema.pre('validate', function syncCategories(next) {
   } else if (this.category && !this.categories.includes(this.category)) {
     this.categories = [this.category, ...this.categories];
   }
-  next();
 });
 
 galleryItemSchema.index({ categories: 1, displayOrder: 1 });

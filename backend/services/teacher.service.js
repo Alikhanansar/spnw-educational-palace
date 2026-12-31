@@ -324,7 +324,7 @@ const syncLinkedAttendanceMetadata = async (
           },
         },
         {
-          new: true,
+          returnDocument: 'after',
           runValidators: true,
           projection: SAFE_ATTENDANCE_PROJECTION,
         }

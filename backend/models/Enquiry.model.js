@@ -84,14 +84,13 @@ const enquirySchema = new mongoose.Schema(
   }
 );
 
-enquirySchema.pre('validate', function ensureContactInfo(next) {
+enquirySchema.pre('validate', function ensureContactInfo() {
   if (!this.contact) {
     this.contact = this.phone || this.email || '';
   }
   if (!this.phone && !this.email && !this.contact) {
     this.invalidate('contact', 'Phone number or email address is required.');
   }
-  next();
 });
 
 enquirySchema.index({ createdAt: -1 });

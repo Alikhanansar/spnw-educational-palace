@@ -168,7 +168,7 @@ const processCompletedAttendanceDate = async (
               ...(isMissingDep ? { checkOutStatus: 'missed' } : {}),
             },
           },
-          { new: true }
+          { returnDocument: 'after' }
         );
 
         if (isMissingDep && !existing.missingDeparture) {
@@ -221,7 +221,7 @@ const processCompletedAttendanceDate = async (
               adminNote: existing?.adminNote || 'Approved leave',
             },
           },
-          { upsert: true, new: true, setDefaultsOnInsert: true }
+          { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
         );
 
         if (prevStatus !== 'on_leave') {
@@ -271,7 +271,7 @@ const processCompletedAttendanceDate = async (
               'Automatically marked Absent after 12:00 AM Asia/Karachi',
           },
         },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
+        { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
       );
 
       if (prevStatus !== 'absent') {
@@ -309,7 +309,7 @@ const processCompletedAttendanceDate = async (
         note: `Processed ${dateStr} PKT (${source})`,
       },
     },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
+    { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
   );
 
   return {

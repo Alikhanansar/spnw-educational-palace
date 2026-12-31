@@ -51,15 +51,14 @@ const adminSchema = new mongoose.Schema(
   }
 );
 
-adminSchema.pre('save', async function hashPassword(next) {
-  if (!this.isModified('password')) return next();
+adminSchema.pre('save', async function hashPassword() {
+  if (!this.isModified('password')) return;
   const salt = await bcrypt.genSalt(12);
   this.password = await bcrypt.hash(this.password, salt);
   if (!this.isNew) {
     // Subtract 1 second to avoid sub-second race with JWT iat timestamp
     this.passwordChangedAt = new Date(Date.now() - 1000);
   }
-  return next();
 });
 
 adminSchema.methods.comparePassword = async function comparePassword(candidatePassword) {
