@@ -93,6 +93,9 @@ const env = {
 
 if (env.isProduction) {
   const missingProdVars = [];
+  if (!env.mongodbUri || !env.mongodbUri.trim()) {
+    missingProdVars.push('MONGODB_URI');
+  }
   if (!process.env.CORS_ORIGIN || !process.env.CORS_ORIGIN.trim()) {
     missingProdVars.push('CORS_ORIGIN');
   }
